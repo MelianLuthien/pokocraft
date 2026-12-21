@@ -6,8 +6,8 @@
 
 [![Latest release](https://img.shields.io/github/v/release/MelianLuthien/pokocraft?style=flat-square&color=f2a30f)](https://github.com/MelianLuthien/pokocraft/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/MelianLuthien/pokocraft/total?style=flat-square&color=3a3fb5)](https://github.com/MelianLuthien/pokocraft/releases)
-![Pokopia 2.0.1](https://img.shields.io/badge/Pokopia-2.0.1-5aa02c?style=flat-square)
-![Windows and Linux x64](https://img.shields.io/badge/Windows%20%7C%20Linux-x64-555555?style=flat-square)
+![Pokopia 3.0.0 and 2.0.1](https://img.shields.io/badge/Pokopia-3.0.0%20%7C%202.0.1-5aa02c?style=flat-square)
+![Windows, Linux and Android](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20Android-555555?style=flat-square)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-777777?style=flat-square)](LICENSE)
 
 [**Download**](https://github.com/MelianLuthien/pokocraft/releases/latest) ·
@@ -36,14 +36,16 @@ storage or edit recipe data, so recipes still list their usual ingredients.
 
 ## Install
 
-You need **Recompia 0.16.0 or later** with **Modtopia**, and **Pokopia 2.0.1**
-(build `76a489f3bd3642fa5e18bd83d32c98ba`). Windows x64 and Linux x64,
-including Steam Deck. **The Linux build has not been tested yet**; reports are
-welcome in [Issues](https://github.com/MelianLuthien/pokocraft/issues).
+You need **Recompia 0.25.4 or later** with **Modtopia**, and **Pokopia 3.0.0**
+(build `24b7f2793553d9d274609fdd0db4b90f`) or **2.0.1** (build
+`76a489f3bd3642fa5e18bd83d32c98ba`). One package covers **Windows x64, Linux x64
+and arm64 (including Steam Deck) and Android arm64**. **Only the Windows build
+has been tested**; reports from the other platforms are welcome in
+[Issues](https://github.com/MelianLuthien/pokocraft/issues).
 
-1. Download `pokocraft-1.0.1.pkmod` from the [latest release](https://github.com/MelianLuthien/pokocraft/releases/latest).
+1. Download `pokocraft-1.1.0.pkmod` from the [latest release](https://github.com/MelianLuthien/pokocraft/releases/latest).
 2. Copy it into Recompia's `mods` folder.
-3. Start the game and set **Bypass Requirements** in the mod's settings.
+3. Press **Set up** in Recompia's launcher once, so it builds the hooks into the game, then start the game and set **Bypass Requirements** in the mod's settings.
 
 No RomFS patch and no `pkp.ini` change are needed. The
 [full guide](docs/INSTALL.md) covers checking the download's SHA-256,
@@ -57,8 +59,8 @@ uninstalling and troubleshooting.
 
 - **Single-player only.** It runs on your machine, does not connect to the
   internet and does not touch online or shared features.
-- **Game build 2.0.1 only.** A game update moves the hook addresses and needs a
-  new release.
+- **Game builds 3.0.0 and 2.0.1.** A game update moves the hook addresses and
+  needs a new release.
 - **Construction and building costs** are not covered yet.
 - **The Expansion Pass (DLC)** should work in theory, because the mod changes
   the game's crafting code rather than recipe data. This has **not been tested**

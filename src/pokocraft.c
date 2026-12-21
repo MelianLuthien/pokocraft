@@ -1,12 +1,14 @@
-/* PokoCraft 1.0.1 — crafting never consumes materials, and can optionally
+/* PokoCraft 1.1.0 — crafting never consumes materials, and can optionally
  * work with an empty bag.
  *
- * Hooks (Modtopia take_over, game build 2.0.1):
- *   ingredient      0x74f380  ingredient count -> 0 (a craft never consumes)
- *   ret_74e1bc      0x74e1bc  cost wrapper result -> 1
- *   avail_74df10    0x74df10  has-materials flag -> 1 when the recipe is valid
- *   force_fill_154  0xeee154  force the recipe fill when materials are missing
- *   force_qty_1a0   0xeee1a0  force the craftable quantity to 99 when it is 0
+ * Hooks (Modtopia take_over). mod.toml maps each hook name to an address per
+ * game version, so one library serves every build:
+ *   hook           2.0.1      3.0.0
+ *   ingredient     0x74f380   0x7d7020   ingredient count -> 0 (a craft never consumes)
+ *   cost_ok        0x74e1bc   0x7d5e3c   cost wrapper result -> 1
+ *   has_materials  0x74df10   0x7d5b98   has-materials flag -> 1 when the recipe is valid
+ *   force_fill     0xeee154   0xfe9fd4   force the recipe fill when materials are missing
+ *   force_qty      0xeee1a0   0xfea020   force the craftable quantity to 99 when it is 0
  *
  * The last two are gated by the "Bypass Requirements" setting (default on):
  * ON  = the bag is ignored and the quantity selector offers 1..99;
@@ -33,14 +35,14 @@ static int on_ingredient(MtHookCtx *c, void *u) {
 }
 
 /* Never consume: the cost wrapper reports success. */
-static int on_ret(MtHookCtx *c, void *u) {
+static int on_cost_ok(MtHookCtx *c, void *u) {
     (void)u;
     if (H->reg_get(c, 0) != 1) H->reg_set(c, 0, 1);
     return MT_CONTINUE;
 }
 
 /* Mark a valid recipe as "has materials". */
-static int on_avail(MtHookCtx *c, void *u) {
+static int on_has_materials(MtHookCtx *c, void *u) {
     (void)u;
     uint64_t x0 = H->reg_get(c, 0);
     uint32_t lo = (uint32_t)x0;
@@ -73,10 +75,10 @@ MT_EXPORT int mod_init(const MtHost *host, MtMod *mod) {
     }
     static const struct { const char *point; MtHookFn fn; } hooks[] = {
         {"ingredient", on_ingredient},
-        {"ret_74e1bc", on_ret},
-        {"avail_74df10", on_avail},
-        {"force_fill_154", on_force_fill},
-        {"force_qty_1a0", on_force_qty},
+        {"cost_ok", on_cost_ok},
+        {"has_materials", on_has_materials},
+        {"force_fill", on_force_fill},
+        {"force_qty", on_force_qty},
     };
     for (size_t i = 0; i < sizeof hooks / sizeof hooks[0]; i++) {
         if (H->hook(M, hooks[i].point, hooks[i].fn, NULL) != MT_OK) {
@@ -84,6 +86,6 @@ MT_EXPORT int mod_init(const MtHost *host, MtMod *mod) {
             return MT_ERR;
         }
     }
-    H->log(M, MT_LOG_INFO, "pokocraft 1.0.1 ready");
+    H->log(M, MT_LOG_INFO, "pokocraft 1.1.0 ready");
     return MT_OK;
 }
