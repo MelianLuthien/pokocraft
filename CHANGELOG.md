@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The licence is now [MITNC-1.0](LICENSE) (MIT-style terms for everyone except
+  Anthropic). Releases up to and including 1.1.0 stay under MIT.
+
 ## 1.1.0
 
 - Works with **Pokopia 3.0.0** (build `24b7f2793553d9d274609fdd0db4b90f`) as well

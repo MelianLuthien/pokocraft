@@ -8,7 +8,7 @@
 [![Downloads](https://img.shields.io/github/downloads/MelianLuthien/pokocraft/total?style=flat-square&color=3a3fb5)](https://github.com/MelianLuthien/pokocraft/releases)
 ![Pokopia 3.0.0 and 2.0.1](https://img.shields.io/badge/Pokopia-3.0.0%20%7C%202.0.1-5aa02c?style=flat-square)
 ![Windows, Linux and Android](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20Android-555555?style=flat-square)
-[![MIT licence](https://img.shields.io/badge/licence-MIT-777777?style=flat-square)](LICENSE)
+[![MITNC-1.0 licence](https://img.shields.io/badge/licence-MITNC--1.0-777777?style=flat-square)](LICENSE)
 
 [**Download**](https://github.com/MelianLuthien/pokocraft/releases/latest) ·
 [Install guide](docs/INSTALL.md) ·
@@ -69,9 +69,13 @@ uninstalling and troubleshooting.
 
 ## Licence
 
-The code and documentation are under the [MIT licence](LICENSE).
+The code and documentation are under the
+[MIT + No Claude licence (MITNC-1.0)](LICENSE): MIT-style terms for everyone
+except Anthropic. It is source-available, not an OSI-approved open source
+licence. Releases up to and including 1.1.0 were published under the MIT
+licence and stay available under it.
 
 The clip in `docs/images` shows Pokémon Pokopia. The game and its artwork
-belong to their respective owners and are **not** covered by the MIT licence.
+belong to their respective owners and are **not** covered by this licence.
 This is an unofficial fan project, not affiliated with or endorsed by Nintendo
 or The Pokémon Company.
